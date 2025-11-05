@@ -1,0 +1,32 @@
+import 'package:flutter/material.dart';
+
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final education = ['BS Computer Science - KIU'];
+    final skills = ['Dart', 'Flutter', 'SQL'];
+    final hobbies = ['Cricket', 'Reading', 'Coding'];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('About Me'),
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.pop(context)),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const Text('Education', style: TextStyle(fontWeight: FontWeight.bold)),
+          ...education.map((e) => ListTile(leading: const Icon(Icons.school), title: Text(e))),
+          const SizedBox(height: 8),
+          const Text('Skills', style: TextStyle(fontWeight: FontWeight.bold)),
+          Wrap(spacing: 8, children: skills.map((s) => Chip(label: Text(s))).toList()),
+          const SizedBox(height: 8),
+          const Text('Hobbies', style: TextStyle(fontWeight: FontWeight.bold)),
+          Wrap(spacing: 8, children: hobbies.map((h) => Chip(label: Text(h))).toList()),
+        ],
+      ),
+    );
+  }
+}
